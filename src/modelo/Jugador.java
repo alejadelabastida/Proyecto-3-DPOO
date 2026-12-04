@@ -16,7 +16,7 @@ public class Jugador extends Socio {
         this.posicion = posicion;
         this.numeroCamiseta = numeroCamiseta;
     }
-    
+
     public void cambiarDatos(String posicion, int numeroCamiseta) {
         this.posicion = posicion;
         this.numeroCamiseta = numeroCamiseta;

@@ -64,6 +64,7 @@ public class VentanaParticipante extends JFrame {
         Persistencia persistencia = new Persistencia(CARPETA_DATOS);
         Club club = persistencia.cargar();
         DatosTorneos.cargarSiHaceFalta(club);
+        DatosParticipante.cargarSiHaceFalta(club);
         SwingUtilities.invokeLater(() -> new VentanaParticipante(club).setVisible(true));
     }
 

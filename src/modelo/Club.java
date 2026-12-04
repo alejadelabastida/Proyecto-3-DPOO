@@ -179,6 +179,8 @@ public class Club implements Serializable {
         return jugador;
     }
 
+    
+
 public PartidoInterno programarPartidoInterno(
         int codigoEntrenador, Equipo local,
         Equipo visitante, LocalDate fecha) {
@@ -1147,7 +1149,6 @@ public PartidoInterno programarPartidoInterno(
         guardar();
     }
 
-
     //  PERSONA 2. B:tienda, cafeteria, inventario y ventas
     
     private static final String UBICACION_TIENDA = "Tienda";
@@ -1437,7 +1438,7 @@ public VentaCafeteria comprarCafeteria(
         return venta;
     }
     
-    /** HU-S02: el socio se inscribe en una academia individual con su nivel inicial (ELO 1000). */
+    // HU-S02: el socio se inscribe en una academia individual con su nivel inicial (ELO 1000). //
     public InscripcionDisciplina inscribirEnAcademia(int codigoSocio, Deporte deporte, Nivel nivel) {
         Usuario usuario = buscarPorCodigo(codigoSocio);
         if (!(usuario instanceof Socio)) {
@@ -2541,6 +2542,5 @@ public void registrarEstadisticasPartidoInterno(
     registrarEstadisticas(partido, estadisticas, null);
     guardar();
 }
-
 
 }
