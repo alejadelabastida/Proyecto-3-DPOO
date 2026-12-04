@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.awt.Component;
 import java.awt.GridBagConstraints;
@@ -29,7 +29,7 @@ public class Formulario {
         c.anchor = GridBagConstraints.WEST;
         c.gridx = 0;
         JLabel texto = new JLabel(etiqueta);
-        texto.setFont(Estilo.FUENTE_NORMAL);
+        texto.setFont(EstiloAdministrador.FUENTE_NORMAL);
         panel.add(texto, c);
         c.gridx = 1;
         c.weightx = 1;
@@ -68,7 +68,7 @@ public class Formulario {
                 alAceptar.run();
                 return true;
             } catch (ReglaNegocioException | IllegalArgumentException e) {
-                Estilo.error(padre, e.getMessage());
+                EstiloAdministrador.error(padre, e.getMessage());
             }
         }
     }

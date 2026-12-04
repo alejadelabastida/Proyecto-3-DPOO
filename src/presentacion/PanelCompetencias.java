@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -45,28 +45,28 @@ public class PanelCompetencias extends PanelBase {
         super(club, administrador, "Competencias oficiales",
                 "Registre ligas o torneos ASCUN, inscriba equipos con su nomina y consulte la tabla de posiciones.");
         visibles = new ArrayList<>();
-        modeloCompetencias = Estilo.modeloTabla("Competencia", "Entidad", "Temporada", "Deporte", "Categoria",
+        modeloCompetencias = EstiloAdministrador.modeloTabla("Competencia", "Entidad", "Temporada", "Deporte", "Categoria",
                 "Formato", "Equipos");
-        tablaCompetencias = Estilo.tabla(modeloCompetencias);
+        tablaCompetencias = EstiloAdministrador.tabla(modeloCompetencias);
         tablaCompetencias.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 mostrarTabla();
             }
         });
-        modeloTabla = Estilo.modeloTabla("Puesto", "Equipo", "Grupo", "Puntos", "Ganados", "Empatados", "Perdidos",
+        modeloTabla = EstiloAdministrador.modeloTabla("Puesto", "Equipo", "Grupo", "Puntos", "Ganados", "Empatados", "Perdidos",
                 "Nomina");
 
         JPanel superior = new JPanel(new BorderLayout(0, 6));
         superior.setOpaque(false);
-        superior.add(Estilo.scroll(tablaCompetencias), BorderLayout.CENTER);
-        superior.add(Estilo.barraBotones(
-                Estilo.botonPrincipal("Registrar competencia", e -> registrar()),
-                Estilo.boton("Inscribir equipo", e -> inscribirEquipo())), BorderLayout.SOUTH);
+        superior.add(EstiloAdministrador.scroll(tablaCompetencias), BorderLayout.CENTER);
+        superior.add(EstiloAdministrador.barraBotones(
+                EstiloAdministrador.botonPrincipal("Registrar competencia", e -> registrar()),
+                EstiloAdministrador.boton("Inscribir equipo", e -> inscribirEquipo())), BorderLayout.SOUTH);
 
         JPanel inferior = new JPanel(new BorderLayout(0, 6));
         inferior.setOpaque(false);
-        inferior.add(Estilo.subtitulo("Tabla de posiciones"), BorderLayout.NORTH);
-        inferior.add(Estilo.scroll(Estilo.tabla(modeloTabla)), BorderLayout.CENTER);
+        inferior.add(EstiloAdministrador.subtitulo("Tabla de posiciones"), BorderLayout.NORTH);
+        inferior.add(EstiloAdministrador.scroll(EstiloAdministrador.tabla(modeloTabla)), BorderLayout.CENTER);
 
         JSplitPane division = new JSplitPane(JSplitPane.VERTICAL_SPLIT, superior, inferior);
         division.setResizeWeight(0.5);
@@ -183,7 +183,7 @@ public class PanelCompetencias extends PanelBase {
             };
             opciones.addActionListener(e -> cargarJugadores.run());
             cargarJugadores.run();
-            JScrollPane scroll = Estilo.scroll(nomina);
+            JScrollPane scroll = EstiloAdministrador.scroll(nomina);
             scroll.setPreferredSize(new Dimension(320, 170));
             new Formulario().agregar("Equipo", opciones).agregar("Nomina (Ctrl + clic)", scroll)
                     .mostrar(this, "Inscribir equipo en " + competencia.getNombre(), () -> {

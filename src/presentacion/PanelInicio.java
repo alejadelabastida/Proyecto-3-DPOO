@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -44,13 +44,13 @@ public class PanelInicio extends PanelBase {
         tarjetas.setOpaque(false);
         pendientes = new DefaultListModel<>();
         JList<String> lista = new JList<>(pendientes);
-        lista.setFont(Estilo.FUENTE_NORMAL);
+        lista.setFont(EstiloAdministrador.FUENTE_NORMAL);
         lista.setFixedCellHeight(26);
 
         JPanel bloquePendientes = new JPanel(new BorderLayout(0, 6));
         bloquePendientes.setOpaque(false);
-        bloquePendientes.add(Estilo.subtitulo("Pendientes del administrador"), BorderLayout.NORTH);
-        bloquePendientes.add(Estilo.scroll(lista), BorderLayout.CENTER);
+        bloquePendientes.add(EstiloAdministrador.subtitulo("Pendientes del administrador"), BorderLayout.NORTH);
+        bloquePendientes.add(EstiloAdministrador.scroll(lista), BorderLayout.CENTER);
 
         JPanel cuerpo = new JPanel(new BorderLayout(0, 18));
         cuerpo.setOpaque(false);
@@ -96,7 +96,7 @@ public class PanelInicio extends PanelBase {
         agregarTarjeta("Instalaciones", club.getInstalaciones().size(), VentanaAdministrador.INSTALACIONES);
         agregarTarjeta("Sugerencias pendientes", sugerencias.size(), VentanaAdministrador.INVENTARIO);
         agregarTarjeta("Cambios de turno pendientes", solicitudes.size(), VentanaAdministrador.TURNOS);
-        agregarTarjeta("Ingresos netos de hoy", Estilo.dinero(ingresosHoy), VentanaAdministrador.INGRESOS);
+        agregarTarjeta("Ingresos netos de hoy", EstiloAdministrador.dinero(ingresosHoy), VentanaAdministrador.INGRESOS);
 
         for (Torneo t : club.consultarTorneosPorEstado(EstadoTorneo.EN_CURSO)) {
             long faltan = t.getEncuentros().stream().filter(e -> !e.isJugado()).count();
@@ -120,14 +120,14 @@ public class PanelInicio extends PanelBase {
     }
 
     private void agregarTarjeta(String nombre, Object valor, String seccion) {
-        JPanel tarjeta = Estilo.tarjeta();
+        JPanel tarjeta = EstiloAdministrador.tarjeta();
         tarjeta.setLayout(new BorderLayout(0, 6));
         JLabel numero = new JLabel(String.valueOf(valor));
         numero.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 26));
-        numero.setForeground(Estilo.AZUL);
+        numero.setForeground(EstiloAdministrador.AZUL);
         JLabel etiqueta = new JLabel(nombre);
-        etiqueta.setFont(Estilo.FUENTE_NORMAL);
-        etiqueta.setForeground(Estilo.TEXTO_SUAVE);
+        etiqueta.setFont(EstiloAdministrador.FUENTE_NORMAL);
+        etiqueta.setForeground(EstiloAdministrador.TEXTO_SUAVE);
         tarjeta.add(numero, BorderLayout.CENTER);
         tarjeta.add(etiqueta, BorderLayout.SOUTH);
         tarjeta.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -139,7 +139,7 @@ public class PanelInicio extends PanelBase {
 
             @Override
             public void mouseEntered(MouseEvent e) {
-                tarjeta.setBackground(Estilo.AZUL_CLARO);
+                tarjeta.setBackground(EstiloAdministrador.AZUL_CLARO);
             }
 
             @Override
@@ -147,7 +147,7 @@ public class PanelInicio extends PanelBase {
                 tarjeta.setBackground(Color.WHITE);
             }
         });
-        tarjeta.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 4, 0, 0, Estilo.AZUL_MEDIO),
+        tarjeta.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 4, 0, 0, EstiloAdministrador.AZUL_MEDIO),
                 tarjeta.getBorder()));
         tarjetas.add(tarjeta);
     }

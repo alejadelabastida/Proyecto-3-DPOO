@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 public interface Actualizable {
 

@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -19,7 +19,7 @@ import modelo.Administrador;
 import modelo.Club;
 import modelo.Usuario;
 
-public class DialogoLogin extends JDialog {
+public class DialogoLoginAdministrador extends JDialog {
 
     private static final long serialVersionUID = 1L;
     public static final int INTENTOS_PERMITIDOS = 3;
@@ -31,7 +31,7 @@ public class DialogoLogin extends JDialog {
     private int intentosFallidos;
     private Administrador administrador;
 
-    public DialogoLogin(Club club) {
+    public DialogoLoginAdministrador(Club club) {
         super((java.awt.Frame) null, "Club Deportivo Seneca - Administrador", true);
         this.club = club;
         this.campoUsuario = new JTextField(16);
@@ -46,21 +46,21 @@ public class DialogoLogin extends JDialog {
     }
 
     public static Administrador pedir(Club club) {
-        DialogoLogin dialogo = new DialogoLogin(club);
+        DialogoLoginAdministrador dialogo = new DialogoLoginAdministrador(club);
         dialogo.setVisible(true);
         return dialogo.getAdministrador();
     }
 
     private void construir() {
         JPanel encabezado = new JPanel(new BorderLayout());
-        encabezado.setBackground(Estilo.AZUL);
+        encabezado.setBackground(EstiloAdministrador.AZUL);
         encabezado.setBorder(BorderFactory.createEmptyBorder(18, 24, 18, 24));
         JLabel titulo = new JLabel("Club Deportivo Seneca");
         titulo.setForeground(Color.WHITE);
-        titulo.setFont(Estilo.FUENTE_TITULO);
+        titulo.setFont(EstiloAdministrador.FUENTE_TITULO);
         JLabel subtitulo = new JLabel("Ingreso del administrador");
         subtitulo.setForeground(new Color(0xC9, 0xD5, 0xEC));
-        subtitulo.setFont(Estilo.FUENTE_NORMAL);
+        subtitulo.setFont(EstiloAdministrador.FUENTE_NORMAL);
         encabezado.add(titulo, BorderLayout.NORTH);
         encabezado.add(subtitulo, BorderLayout.SOUTH);
 
@@ -83,11 +83,11 @@ public class DialogoLogin extends JDialog {
         c.gridy = 2;
         c.gridwidth = 2;
         mensaje.setForeground(new Color(0xB3, 0x26, 0x1E));
-        mensaje.setFont(Estilo.FUENTE_NORMAL.deriveFont(Font.PLAIN, 12f));
+        mensaje.setFont(EstiloAdministrador.FUENTE_NORMAL.deriveFont(Font.PLAIN, 12f));
         formulario.add(mensaje, c);
 
-        JButton ingresar = Estilo.botonPrincipal("Ingresar", e -> intentarIngreso());
-        JButton salir = Estilo.boton("Salir", e -> dispose());
+        JButton ingresar = EstiloAdministrador.botonPrincipal("Ingresar", e -> intentarIngreso());
+        JButton salir = EstiloAdministrador.boton("Salir", e -> dispose());
         JPanel botones = new JPanel();
         botones.setBorder(BorderFactory.createEmptyBorder(0, 16, 14, 16));
         botones.add(ingresar);
@@ -114,14 +114,14 @@ public class DialogoLogin extends JDialog {
             return;
         }
         if (usuario != null) {
-            Estilo.error(this, "Esta ventana es solo para el administrador. Use la aplicacion de su rol.");
+            EstiloAdministrador.error(this, "Esta ventana es solo para el administrador. Use la aplicacion de su rol.");
             dispose();
             return;
         }
         intentosFallidos++;
         campoClave.setText("");
         if (intentosFallidos >= INTENTOS_PERMITIDOS) {
-            Estilo.error(this, "Supero los " + INTENTOS_PERMITIDOS + " intentos. Se cierra el programa.");
+            EstiloAdministrador.error(this, "Supero los " + INTENTOS_PERMITIDOS + " intentos. Se cierra el programa.");
             dispose();
             return;
         }

@@ -17,12 +17,12 @@ import org.junit.jupiter.api.Test;
 import consola.DatosBase;
 import consola.DatosTienda;
 import consola.DatosTorneos;
-import interfaz.administrador.DatosAdministrador;
-import interfaz.administrador.PanelIngresos;
-import interfaz.administrador.PanelReportes;
-import interfaz.administrador.PanelTorneos;
-import interfaz.graficas.GraficaBarras;
-import interfaz.graficas.SerieGrafica;
+import presentacion.DatosAdministrador;
+import presentacion.GraficaBarras;
+import presentacion.PanelIngresos;
+import presentacion.PanelReportes;
+import presentacion.PanelTorneosAdministrador;
+import presentacion.SerieGrafica;
 import modelo.Administrador;
 import modelo.Club;
 import modelo.IngresoDiario;
@@ -99,7 +99,7 @@ class InterfazAdministradorTest {
 
     @Test
     void elPanelDeTorneosMuestraLosTorneosDelClub() {
-        PanelTorneos panel = new PanelTorneos(club, admin);
+        PanelTorneosAdministrador panel = new PanelTorneosAdministrador(club, admin);
         Torneo primero = club.getTorneos().get(0);
         panel.seleccionar(primero);
         assertEquals(primero, panel.getTorneoSeleccionado());

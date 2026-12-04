@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -22,8 +22,6 @@ import javax.swing.JRadioButton;
 import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
 
-import interfaz.graficas.GraficaBarras;
-import interfaz.graficas.SerieGrafica;
 import modelo.Administrador;
 import modelo.Club;
 import modelo.IngresoDiario;
@@ -70,23 +68,23 @@ public class PanelIngresos extends PanelBase {
         acumulado.addActionListener(e -> actualizar());
 
         grafica = new GraficaBarras();
-        grafica.setFormatos(Estilo::dinero, Estilo::dineroCorto);
+        grafica.setFormatos(EstiloAdministrador::dinero, EstiloAdministrador::dineroCorto);
         grafica.setMensajeVacio("No hay ingresos registrados en este rango de fechas");
-        grafica.setBorder(BorderFactory.createLineBorder(Estilo.BORDE));
+        grafica.setBorder(BorderFactory.createLineBorder(EstiloAdministrador.BORDE));
 
-        modeloResumen = Estilo.modeloTabla("Dia", "Tienda", "Cafeteria", "Mensualidades", "Total neto");
+        modeloResumen = EstiloAdministrador.modeloTabla("Dia", "Tienda", "Cafeteria", "Mensualidades", "Total neto");
         totalRango = new JLabel(" ");
-        totalRango.setFont(Estilo.FUENTE_SUBTITULO);
-        totalRango.setForeground(Estilo.AZUL);
+        totalRango.setFont(EstiloAdministrador.FUENTE_SUBTITULO);
+        totalRango.setForeground(EstiloAdministrador.AZUL);
 
-        JPanel filtros = Estilo.barraBotones(new JLabel("Desde:"), inicio,
-                Estilo.boton("Ultimos " + Club.DIAS_REPORTE_INGRESOS + " dias", e -> inicio.setFecha(
+        JPanel filtros = EstiloAdministrador.barraBotones(new JLabel("Desde:"), inicio,
+                EstiloAdministrador.boton("Ultimos " + Club.DIAS_REPORTE_INGRESOS + " dias", e -> inicio.setFecha(
                         LocalDate.now().minusDays(Club.DIAS_REPORTE_INGRESOS - 1))),
                 new JLabel("   Rubros:"), filtrosRubro.get(RubroIngreso.TIENDA),
                 filtrosRubro.get(RubroIngreso.CAFETERIA), filtrosRubro.get(RubroIngreso.MENSUALIDADES),
                 new JLabel("   Vista:"), porDia, acumulado);
 
-        JScrollPane resumen = Estilo.scroll(Estilo.tabla(modeloResumen));
+        JScrollPane resumen = EstiloAdministrador.scroll(EstiloAdministrador.tabla(modeloResumen));
         resumen.setPreferredSize(new Dimension(100, 170));
         JPanel inferior = new JPanel(new BorderLayout(0, 4));
         inferior.setOpaque(false);
@@ -160,11 +158,11 @@ public class PanelIngresos extends PanelBase {
     public static Color colorDe(RubroIngreso rubro) {
         switch (rubro) {
             case TIENDA:
-                return Estilo.COLOR_TIENDA;
+                return EstiloAdministrador.COLOR_TIENDA;
             case CAFETERIA:
-                return Estilo.COLOR_CAFETERIA;
+                return EstiloAdministrador.COLOR_CAFETERIA;
             default:
-                return Estilo.COLOR_MENSUALIDADES;
+                return EstiloAdministrador.COLOR_MENSUALIDADES;
         }
     }
 
@@ -207,16 +205,16 @@ public class PanelIngresos extends PanelBase {
             RubroIngreso[] orden = RubroIngreso.values();
             for (int i = 0; i < orden.length; i++) {
                 if (rubros.contains(orden[i])) {
-                    fila[i + 1] = Estilo.dinero(dia.getValor(orden[i]));
+                    fila[i + 1] = EstiloAdministrador.dinero(dia.getValor(orden[i]));
                     totalDia += dia.getValor(orden[i]);
                 } else {
                     fila[i + 1] = "-";
                 }
             }
-            fila[4] = Estilo.dinero(totalDia);
+            fila[4] = EstiloAdministrador.dinero(totalDia);
             total += totalDia;
             modeloResumen.addRow(fila);
         }
-        totalRango.setText("Total neto de los rubros seleccionados: " + Estilo.dinero(total));
+        totalRango.setText("Total neto de los rubros seleccionados: " + EstiloAdministrador.dinero(total));
     }
 }

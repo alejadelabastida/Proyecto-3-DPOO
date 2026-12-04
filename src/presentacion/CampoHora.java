@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -16,7 +16,7 @@ public class CampoHora extends JSpinner {
     public CampoHora(LocalTime inicial) {
         super(new SpinnerDateModel(convertir(inicial), null, null, Calendar.MINUTE));
         setEditor(new JSpinner.DateEditor(this, "HH:mm"));
-        setPreferredSize(Estilo.ancho(80));
+        setPreferredSize(EstiloAdministrador.ancho(80));
     }
 
     public LocalTime getHora() {

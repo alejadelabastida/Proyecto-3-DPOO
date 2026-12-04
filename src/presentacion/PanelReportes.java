@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.awt.BorderLayout;
 import java.awt.Font;
@@ -59,13 +59,13 @@ public class PanelReportes extends PanelBase {
         tipo.addActionListener(e -> deporte.setEnabled(tipo.getSelectedItem() == TipoReporte.RANKING));
         deporte.setEnabled(false);
 
-        JPanel filtros = Estilo.barraBotones(new JLabel("Reporte:"), tipo, new JLabel("Deporte:"), deporte,
+        JPanel filtros = EstiloAdministrador.barraBotones(new JLabel("Reporte:"), tipo, new JLabel("Deporte:"), deporte,
                 new JLabel("Desde:"), desde, new JLabel("Hasta:"), hasta,
-                Estilo.botonPrincipal("Generar", e -> generar()));
+                EstiloAdministrador.botonPrincipal("Generar", e -> generar()));
         JPanel cuerpo = new JPanel(new BorderLayout(0, 6));
         cuerpo.setOpaque(false);
         cuerpo.add(filtros, BorderLayout.NORTH);
-        cuerpo.add(Estilo.scroll(resultado), BorderLayout.CENTER);
+        cuerpo.add(EstiloAdministrador.scroll(resultado), BorderLayout.CENTER);
         add(cuerpo, BorderLayout.CENTER);
     }
 

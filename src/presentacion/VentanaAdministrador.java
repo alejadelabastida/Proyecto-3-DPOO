@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
@@ -91,9 +91,9 @@ public class VentanaAdministrador extends JFrame {
             for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
                     UIManager.setLookAndFeel(info.getClassName());
-                    UIManager.put("nimbusBase", Estilo.AZUL);
-                    UIManager.put("nimbusFocus", Estilo.AZUL_MEDIO);
-                    UIManager.put("nimbusSelectionBackground", Estilo.AZUL_MEDIO);
+                    UIManager.put("nimbusBase", EstiloAdministrador.AZUL);
+                    UIManager.put("nimbusFocus", EstiloAdministrador.AZUL_MEDIO);
+                    UIManager.put("nimbusSelectionBackground", EstiloAdministrador.AZUL_MEDIO);
                     UIManager.put("Table.alternateRowColor", new Color(0xF7, 0xF9, 0xFC));
                     return;
                 }
@@ -104,7 +104,7 @@ public class VentanaAdministrador extends JFrame {
     }
 
     public static void iniciarSesion(Club club) {
-        Administrador administrador = DialogoLogin.pedir(club);
+        Administrador administrador = DialogoLoginAdministrador.pedir(club);
         if (administrador == null) {
             club.guardar();
             System.exit(0);
@@ -116,17 +116,17 @@ public class VentanaAdministrador extends JFrame {
     private void construir() {
         setLayout(new BorderLayout());
         add(crearEncabezado(), BorderLayout.NORTH);
-        menu.setBackground(Estilo.AZUL);
+        menu.setBackground(EstiloAdministrador.AZUL);
         menu.setBorder(BorderFactory.createEmptyBorder(12, 10, 12, 10));
         JPanel contenedorMenu = new JPanel(new BorderLayout());
-        contenedorMenu.setBackground(Estilo.AZUL);
+        contenedorMenu.setBackground(EstiloAdministrador.AZUL);
         contenedorMenu.setPreferredSize(new Dimension(230, 100));
         contenedorMenu.add(menu, BorderLayout.NORTH);
         add(contenedorMenu, BorderLayout.WEST);
         add(contenido, BorderLayout.CENTER);
 
         agregarSeccion(INICIO, new PanelInicio(club, administrador, this::mostrar));
-        agregarSeccion(TORNEOS, new PanelTorneos(club, administrador));
+        agregarSeccion(TORNEOS, new PanelTorneosAdministrador(club, administrador));
         agregarSeccion(EQUIPOS, new PanelEquipos(club, administrador));
         agregarSeccion(INSTALACIONES, new PanelInstalaciones(club, administrador));
         agregarSeccion(INVENTARIO, new PanelInventario(club, administrador));
@@ -140,13 +140,13 @@ public class VentanaAdministrador extends JFrame {
         JPanel encabezado = new JPanel(new BorderLayout());
         encabezado.setBackground(Color.WHITE);
         encabezado.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 0, 1, 0, Estilo.BORDE),
+                BorderFactory.createMatteBorder(0, 0, 1, 0, EstiloAdministrador.BORDE),
                 BorderFactory.createEmptyBorder(10, 18, 10, 18)));
         JLabel nombreClub = new JLabel("Club Deportivo Seneca");
         nombreClub.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 18));
-        nombreClub.setForeground(Estilo.AZUL);
+        nombreClub.setForeground(EstiloAdministrador.AZUL);
         JLabel rol = new JLabel("Panel del administrador");
-        rol.setForeground(Estilo.TEXTO_SUAVE);
+        rol.setForeground(EstiloAdministrador.TEXTO_SUAVE);
         JPanel izquierda = new JPanel(new GridLayout(2, 1));
         izquierda.setOpaque(false);
         izquierda.add(nombreClub);
@@ -154,10 +154,10 @@ public class VentanaAdministrador extends JFrame {
 
         JLabel usuario = new JLabel(administrador.getNombre() + " " + administrador.getApellido() + "  ("
                 + administrador.getLogin() + ")");
-        usuario.setFont(Estilo.FUENTE_NORMAL);
-        JButton cerrarSesion = Estilo.boton("Cerrar sesion", e -> cerrarSesion());
-        JButton salir = Estilo.boton("Salir", e -> salir());
-        JPanel derecha = Estilo.barraBotones(usuario, cerrarSesion, salir);
+        usuario.setFont(EstiloAdministrador.FUENTE_NORMAL);
+        JButton cerrarSesion = EstiloAdministrador.boton("Cerrar sesion", e -> cerrarSesion());
+        JButton salir = EstiloAdministrador.boton("Salir", e -> salir());
+        JPanel derecha = EstiloAdministrador.barraBotones(usuario, cerrarSesion, salir);
         encabezado.add(izquierda, BorderLayout.WEST);
         encabezado.add(derecha, BorderLayout.EAST);
         return encabezado;
@@ -168,7 +168,7 @@ public class VentanaAdministrador extends JFrame {
         contenido.add(panel, nombre);
         JToggleButton boton = new JToggleButton(nombre);
         boton.setHorizontalAlignment(SwingConstants.LEFT);
-        boton.setFont(Estilo.FUENTE_NORMAL);
+        boton.setFont(EstiloAdministrador.FUENTE_NORMAL);
         boton.setFocusPainted(false);
         boton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         boton.setPreferredSize(new Dimension(200, 38));
@@ -198,7 +198,7 @@ public class VentanaAdministrador extends JFrame {
     }
 
     private void cerrarSesion() {
-        if (Estilo.confirmar(this, "Desea cerrar la sesion? Los datos se guardan automaticamente.")) {
+        if (EstiloAdministrador.confirmar(this, "Desea cerrar la sesion? Los datos se guardan automaticamente.")) {
             club.guardar();
             dispose();
             SwingUtilities.invokeLater(() -> iniciarSesion(club));

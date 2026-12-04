@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.awt.BorderLayout;
 
@@ -21,14 +21,14 @@ public abstract class PanelBase extends JPanel implements Actualizable {
         super(new BorderLayout(0, 12));
         this.club = club;
         this.administrador = administrador;
-        setBackground(Estilo.FONDO);
+        setBackground(EstiloAdministrador.FONDO);
         setBorder(BorderFactory.createEmptyBorder(18, 22, 18, 22));
         JPanel encabezado = new JPanel(new BorderLayout(0, 4));
         encabezado.setOpaque(false);
-        encabezado.add(Estilo.titulo(titulo), BorderLayout.NORTH);
+        encabezado.add(EstiloAdministrador.titulo(titulo), BorderLayout.NORTH);
         JLabel detalle = new JLabel(descripcion);
-        detalle.setForeground(Estilo.TEXTO_SUAVE);
-        detalle.setFont(Estilo.FUENTE_NORMAL);
+        detalle.setForeground(EstiloAdministrador.TEXTO_SUAVE);
+        detalle.setFont(EstiloAdministrador.FUENTE_NORMAL);
         encabezado.add(detalle, BorderLayout.SOUTH);
         add(encabezado, BorderLayout.NORTH);
     }
@@ -38,7 +38,7 @@ public abstract class PanelBase extends JPanel implements Actualizable {
             accion.run();
             return true;
         } catch (ReglaNegocioException | IllegalArgumentException | IllegalStateException e) {
-            Estilo.error(this, e.getMessage());
+            EstiloAdministrador.error(this, e.getMessage());
             return false;
         } finally {
             actualizar();

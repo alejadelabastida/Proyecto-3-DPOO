@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.awt.BorderLayout;
 import java.time.format.DateTimeFormatter;
@@ -35,27 +35,27 @@ public class PanelTurnos extends PanelBase {
         super(club, administrador, "Turnos del personal",
                 "Consulte los turnos semanales y apruebe o rechace los cambios. Minimo: 2 entrenadores y 1 fisioterapeuta.");
         solicitudesVisibles = new ArrayList<>();
-        modeloTurnos = Estilo.modeloTabla("Empleado", "Rol", "Dia", "Inicio", "Fin");
-        modeloSolicitudes = Estilo.modeloTabla("Empleado", "Turno actual", "Turno pedido", "Motivo", "Solicitada",
+        modeloTurnos = EstiloAdministrador.modeloTabla("Empleado", "Rol", "Dia", "Inicio", "Fin");
+        modeloSolicitudes = EstiloAdministrador.modeloTabla("Empleado", "Turno actual", "Turno pedido", "Motivo", "Solicitada",
                 "Estado", "Observacion");
-        tablaSolicitudes = Estilo.tabla(modeloSolicitudes);
+        tablaSolicitudes = EstiloAdministrador.tabla(modeloSolicitudes);
         soloPendientes = new JCheckBox("Solo pendientes", true);
         soloPendientes.setOpaque(false);
         soloPendientes.addActionListener(e -> actualizar());
 
         JPanel turnos = new JPanel(new BorderLayout(0, 6));
         turnos.setOpaque(false);
-        turnos.add(Estilo.subtitulo("Turnos semanales"), BorderLayout.NORTH);
-        turnos.add(Estilo.scroll(Estilo.tabla(modeloTurnos)), BorderLayout.CENTER);
+        turnos.add(EstiloAdministrador.subtitulo("Turnos semanales"), BorderLayout.NORTH);
+        turnos.add(EstiloAdministrador.scroll(EstiloAdministrador.tabla(modeloTurnos)), BorderLayout.CENTER);
 
         JPanel solicitudes = new JPanel(new BorderLayout(0, 6));
         solicitudes.setOpaque(false);
-        solicitudes.add(Estilo.barraBotones(Estilo.subtitulo("Solicitudes de cambio de turno"), soloPendientes),
+        solicitudes.add(EstiloAdministrador.barraBotones(EstiloAdministrador.subtitulo("Solicitudes de cambio de turno"), soloPendientes),
                 BorderLayout.NORTH);
-        solicitudes.add(Estilo.scroll(tablaSolicitudes), BorderLayout.CENTER);
-        solicitudes.add(Estilo.barraBotones(
-                Estilo.botonPrincipal("Aprobar cambio", e -> aprobar()),
-                Estilo.boton("Rechazar cambio", e -> rechazar())), BorderLayout.SOUTH);
+        solicitudes.add(EstiloAdministrador.scroll(tablaSolicitudes), BorderLayout.CENTER);
+        solicitudes.add(EstiloAdministrador.barraBotones(
+                EstiloAdministrador.botonPrincipal("Aprobar cambio", e -> aprobar()),
+                EstiloAdministrador.boton("Rechazar cambio", e -> rechazar())), BorderLayout.SOUTH);
 
         JSplitPane division = new JSplitPane(JSplitPane.VERTICAL_SPLIT, turnos, solicitudes);
         division.setResizeWeight(0.5);
@@ -101,7 +101,7 @@ public class PanelTurnos extends PanelBase {
         ejecutar(() -> {
             SolicitudCambioTurno solicitud = exigirSolicitud();
             club.aprobarCambio(solicitud);
-            Estilo.info(this, "Cambio aprobado. Turno nuevo: " + solicitud.getTurno());
+            EstiloAdministrador.info(this, "Cambio aprobado. Turno nuevo: " + solicitud.getTurno());
         });
     }
 

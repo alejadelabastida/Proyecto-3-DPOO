@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -15,7 +15,7 @@ public class CampoFecha extends JSpinner {
     public CampoFecha(LocalDate inicial) {
         super(new SpinnerDateModel(convertir(inicial), null, null, Calendar.DAY_OF_MONTH));
         setEditor(new JSpinner.DateEditor(this, "yyyy-MM-dd"));
-        setPreferredSize(Estilo.ancho(120));
+        setPreferredSize(EstiloAdministrador.ancho(120));
     }
 
     public LocalDate getFecha() {

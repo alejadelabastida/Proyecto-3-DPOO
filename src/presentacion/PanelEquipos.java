@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
@@ -40,32 +40,32 @@ public class PanelEquipos extends PanelBase {
                 "Cree equipos, asigne su entrenador responsable, inscriba socios y de de baja jugadores o equipos.");
         equiposVisibles = new ArrayList<>();
         jugadoresVisibles = new ArrayList<>();
-        modeloEquipos = Estilo.modeloTabla("Equipo", "Deporte", "Categoria", "Jugadores", "Entrenador");
-        tablaEquipos = Estilo.tabla(modeloEquipos);
+        modeloEquipos = EstiloAdministrador.modeloTabla("Equipo", "Deporte", "Categoria", "Jugadores", "Entrenador");
+        tablaEquipos = EstiloAdministrador.tabla(modeloEquipos);
         tablaEquipos.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 mostrarJugadores();
             }
         });
-        modeloJugadores = Estilo.modeloTabla("Camiseta", "Nombre", "Posicion", "Edad", "Estado");
-        tablaJugadores = Estilo.tabla(modeloJugadores);
+        modeloJugadores = EstiloAdministrador.modeloTabla("Camiseta", "Nombre", "Posicion", "Edad", "Estado");
+        tablaJugadores = EstiloAdministrador.tabla(modeloJugadores);
 
         JPanel izquierda = new JPanel(new BorderLayout(0, 6));
         izquierda.setOpaque(false);
-        izquierda.add(Estilo.subtitulo("Equipos"), BorderLayout.NORTH);
-        izquierda.add(Estilo.scroll(tablaEquipos), BorderLayout.CENTER);
-        izquierda.add(Estilo.barraBotones(
-                Estilo.botonPrincipal("Crear equipo", e -> crearEquipo()),
-                Estilo.boton("Asignar entrenador", e -> asignarEntrenador()),
-                Estilo.boton("Dar de baja equipo", e -> darDeBajaEquipo())), BorderLayout.SOUTH);
+        izquierda.add(EstiloAdministrador.subtitulo("Equipos"), BorderLayout.NORTH);
+        izquierda.add(EstiloAdministrador.scroll(tablaEquipos), BorderLayout.CENTER);
+        izquierda.add(EstiloAdministrador.barraBotones(
+                EstiloAdministrador.botonPrincipal("Crear equipo", e -> crearEquipo()),
+                EstiloAdministrador.boton("Asignar entrenador", e -> asignarEntrenador()),
+                EstiloAdministrador.boton("Dar de baja equipo", e -> darDeBajaEquipo())), BorderLayout.SOUTH);
 
         JPanel derecha = new JPanel(new BorderLayout(0, 6));
         derecha.setOpaque(false);
-        derecha.add(Estilo.subtitulo("Jugadores del equipo seleccionado"), BorderLayout.NORTH);
-        derecha.add(Estilo.scroll(tablaJugadores), BorderLayout.CENTER);
-        derecha.add(Estilo.barraBotones(
-                Estilo.botonPrincipal("Inscribir socio", e -> inscribirSocio()),
-                Estilo.boton("Dar de baja jugador", e -> darDeBajaJugador())), BorderLayout.SOUTH);
+        derecha.add(EstiloAdministrador.subtitulo("Jugadores del equipo seleccionado"), BorderLayout.NORTH);
+        derecha.add(EstiloAdministrador.scroll(tablaJugadores), BorderLayout.CENTER);
+        derecha.add(EstiloAdministrador.barraBotones(
+                EstiloAdministrador.botonPrincipal("Inscribir socio", e -> inscribirSocio()),
+                EstiloAdministrador.boton("Dar de baja jugador", e -> darDeBajaJugador())), BorderLayout.SOUTH);
 
         JPanel cuerpo = new JPanel(new GridLayout(1, 2, 16, 0));
         cuerpo.setOpaque(false);
@@ -219,7 +219,7 @@ public class PanelEquipos extends PanelBase {
                 throw new ReglaNegocioException("Seleccione primero un jugador");
             }
             Jugador jugador = jugadoresVisibles.get(fila);
-            if (Estilo.confirmar(this, "Dar de baja a " + jugador.getNombre() + " " + jugador.getApellido() + "?")) {
+            if (EstiloAdministrador.confirmar(this, "Dar de baja a " + jugador.getNombre() + " " + jugador.getApellido() + "?")) {
                 club.darDeBajaJugador(administrador, jugador);
             }
         });
@@ -228,7 +228,7 @@ public class PanelEquipos extends PanelBase {
     private void darDeBajaEquipo() {
         ejecutar(() -> {
             Equipo equipo = exigirEquipo();
-            if (Estilo.confirmar(this, "Dar de baja el equipo " + equipo.getNombre() + "?")) {
+            if (EstiloAdministrador.confirmar(this, "Dar de baja el equipo " + equipo.getNombre() + "?")) {
                 club.darDeBajaEquipo(administrador, equipo);
             }
         });

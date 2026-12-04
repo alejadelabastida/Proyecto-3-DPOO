@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.time.LocalDate;
 import java.time.LocalTime;

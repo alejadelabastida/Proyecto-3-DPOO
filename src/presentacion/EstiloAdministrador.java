@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.awt.Color;
 import java.awt.Component;
@@ -21,7 +21,7 @@ import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 
-public final class Estilo {
+public final class EstiloAdministrador {
 
     public static final Color AZUL = new Color(0x24, 0x36, 0x5E);
     public static final Color AZUL_MEDIO = new Color(0x3A, 0x55, 0x8F);
@@ -39,7 +39,7 @@ public final class Estilo {
     private static final DecimalFormat FORMATO_DINERO = new DecimalFormat("$ #,##0",
             DecimalFormatSymbols.getInstance(Locale.forLanguageTag("es-CO")));
 
-    private Estilo() {
+    private EstiloAdministrador() {
     }
 
     public static String dinero(double valor) {

@@ -1,6 +1,6 @@
 sequenceDiagram
   actor Admin as Administrador
-  participant PT as PanelTorneos
+  participant PT as PanelTorneosAdministrador
   participant F as Formulario
   participant C as Club
   participant T as Torneo
@@ -12,7 +12,7 @@ sequenceDiagram
   PT->>T: getEncuentros()
   PT->>PT: filtra los no jugados
   alt no hay pendientes
-    PT-->>Admin: Estilo.error("El torneo no tiene encuentros pendientes")
+    PT-->>Admin: EstiloAdministrador.error("El torneo no tiene encuentros pendientes")
   else hay pendientes
     PT->>F: agregar(encuentro, marcadorLocal, marcadorVisitante)
     PT->>F: mostrar(padre, titulo, alAceptar)

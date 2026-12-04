@@ -1,9 +1,9 @@
 flowchart LR
-  subgraph UI["Interfaz Swing del administrador (interfaz.administrador)"]
-    L[DialogoLogin]
+  subgraph UI["Interfaz Swing del administrador (paquete presentacion)"]
+    L[DialogoLoginAdministrador]
     V[VentanaAdministrador<br/>menu lateral + CardLayout]
     PI[PanelInicio]
-    PT[PanelTorneos]
+    PT[PanelTorneosAdministrador]
     PE[PanelEquipos]
     PS[PanelInstalaciones]
     PV[PanelInventario]
@@ -11,7 +11,7 @@ flowchart LR
     PC[PanelCompetencias]
     PR[PanelReportes]
     PG[PanelIngresos]
-    G[GraficaBarras<br/>interfaz.graficas]
+    G[GraficaBarras]
   end
   subgraph DOM["Dominio (modelo)"]
     C((Club<br/>fachada))

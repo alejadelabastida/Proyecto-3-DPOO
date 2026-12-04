@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.awt.BorderLayout;
 import java.awt.Font;
@@ -31,7 +31,7 @@ import modelo.ReglaNegocioException;
 import modelo.TipoTorneo;
 import modelo.Torneo;
 
-public class PanelTorneos extends PanelBase {
+public class PanelTorneosAdministrador extends PanelBase {
 
     private static final long serialVersionUID = 1L;
     private static final String TODOS = "Todos";
@@ -46,7 +46,7 @@ public class PanelTorneos extends PanelBase {
     private final JLabel resumenCupos;
     private final List<Torneo> torneosVisibles;
 
-    public PanelTorneos(Club club, Administrador administrador) {
+    public PanelTorneosAdministrador(Club club, Administrador administrador) {
         super(club, administrador, "Torneos internos",
                 "Cree torneos, inicielos, registre resultados, consulte la clasificacion y finalicelos.");
         torneosVisibles = new ArrayList<>();
@@ -57,29 +57,29 @@ public class PanelTorneos extends PanelBase {
         }
         filtroEstado.addActionListener(e -> actualizar());
 
-        modeloTorneos = Estilo.modeloTabla("Nombre", "Deporte", "Categoria / nivel", "Tipo", "Estado", "Fecha",
+        modeloTorneos = EstiloAdministrador.modeloTabla("Nombre", "Deporte", "Categoria / nivel", "Tipo", "Estado", "Fecha",
                 "Cupos", "Tarifa");
-        tablaTorneos = Estilo.tabla(modeloTorneos);
+        tablaTorneos = EstiloAdministrador.tabla(modeloTorneos);
         tablaTorneos.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 mostrarDetalle();
             }
         });
 
-        modeloInscritos = Estilo.modeloTabla("Participante(s)", "Tipo de cupo", "Tarifa cobrada", "Fecha");
-        modeloEncuentros = Estilo.modeloTabla("#", "Local", "Visitante", "Marcador", "Estado");
-        modeloPosiciones = Estilo.modeloTabla("Puesto", "Participante(s)", "Puntos", "Diferencia");
+        modeloInscritos = EstiloAdministrador.modeloTabla("Participante(s)", "Tipo de cupo", "Tarifa cobrada", "Fecha");
+        modeloEncuentros = EstiloAdministrador.modeloTabla("#", "Local", "Visitante", "Marcador", "Estado");
+        modeloPosiciones = EstiloAdministrador.modeloTabla("Puesto", "Participante(s)", "Puntos", "Diferencia");
         historial = new JTextArea();
         historial.setEditable(false);
         historial.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
         resumenCupos = new JLabel(" ");
-        resumenCupos.setFont(Estilo.FUENTE_NORMAL);
+        resumenCupos.setFont(EstiloAdministrador.FUENTE_NORMAL);
 
         JTabbedPane pestanas = new JTabbedPane();
-        pestanas.addTab("Inscritos", Estilo.scroll(Estilo.tabla(modeloInscritos)));
-        pestanas.addTab("Encuentros", Estilo.scroll(Estilo.tabla(modeloEncuentros)));
-        pestanas.addTab("Clasificacion", Estilo.scroll(Estilo.tabla(modeloPosiciones)));
-        pestanas.addTab("Historial", Estilo.scroll(historial));
+        pestanas.addTab("Inscritos", EstiloAdministrador.scroll(EstiloAdministrador.tabla(modeloInscritos)));
+        pestanas.addTab("Encuentros", EstiloAdministrador.scroll(EstiloAdministrador.tabla(modeloEncuentros)));
+        pestanas.addTab("Clasificacion", EstiloAdministrador.scroll(EstiloAdministrador.tabla(modeloPosiciones)));
+        pestanas.addTab("Historial", EstiloAdministrador.scroll(historial));
 
         JPanel detalle = new JPanel(new BorderLayout(0, 6));
         detalle.setOpaque(false);
@@ -88,8 +88,8 @@ public class PanelTorneos extends PanelBase {
 
         JPanel superior = new JPanel(new BorderLayout(0, 6));
         superior.setOpaque(false);
-        superior.add(Estilo.barraBotones(new JLabel("Estado:"), filtroEstado), BorderLayout.NORTH);
-        superior.add(Estilo.scroll(tablaTorneos), BorderLayout.CENTER);
+        superior.add(EstiloAdministrador.barraBotones(new JLabel("Estado:"), filtroEstado), BorderLayout.NORTH);
+        superior.add(EstiloAdministrador.scroll(tablaTorneos), BorderLayout.CENTER);
 
         JSplitPane division = new JSplitPane(JSplitPane.VERTICAL_SPLIT, superior, detalle);
         division.setResizeWeight(0.5);
@@ -99,11 +99,11 @@ public class PanelTorneos extends PanelBase {
         JPanel cuerpo = new JPanel(new BorderLayout(0, 8));
         cuerpo.setOpaque(false);
         cuerpo.add(division, BorderLayout.CENTER);
-        cuerpo.add(Estilo.barraBotones(
-                Estilo.botonPrincipal("Crear torneo", e -> crearTorneo()),
-                Estilo.boton("Iniciar torneo", e -> iniciarTorneo()),
-                Estilo.boton("Registrar resultado", e -> registrarResultado()),
-                Estilo.boton("Finalizar torneo", e -> finalizarTorneo())), BorderLayout.SOUTH);
+        cuerpo.add(EstiloAdministrador.barraBotones(
+                EstiloAdministrador.botonPrincipal("Crear torneo", e -> crearTorneo()),
+                EstiloAdministrador.boton("Iniciar torneo", e -> iniciarTorneo()),
+                EstiloAdministrador.boton("Registrar resultado", e -> registrarResultado()),
+                EstiloAdministrador.boton("Finalizar torneo", e -> finalizarTorneo())), BorderLayout.SOUTH);
         add(cuerpo, BorderLayout.CENTER);
         actualizar();
     }
@@ -120,7 +120,7 @@ public class PanelTorneos extends PanelBase {
         for (Torneo t : fuente) {
             torneosVisibles.add(t);
             modeloTorneos.addRow(new Object[] { t.getNombre(), t.getDeporte(), describirCategoria(t), t.getTipo(),
-                    t.getEstado(), t.getFecha(), t.cuposOcupados() + "/" + t.getCupos(), Estilo.dinero(t.getTarifa()) });
+                    t.getEstado(), t.getFecha(), t.cuposOcupados() + "/" + t.getCupos(), EstiloAdministrador.dinero(t.getTarifa()) });
         }
         int indice = torneosVisibles.indexOf(seleccionado);
         if (indice >= 0) {
@@ -153,10 +153,10 @@ public class PanelTorneos extends PanelBase {
         }
         resumenCupos.setText(torneo.getNombre() + "  |  cupos libres: " + torneo.cuposLibres() + " de "
                 + torneo.getCupos() + "  |  preferenciales: " + torneo.cuposPreferenciales() + "  |  recaudado: "
-                + Estilo.dinero(torneo.totalRecaudado()));
+                + EstiloAdministrador.dinero(torneo.totalRecaudado()));
         for (InscripcionTorneo i : torneo.getInscripciones()) {
             modeloInscritos.addRow(new Object[] { i.getNombreParticipantes(), i.getTipoCupo(),
-                    Estilo.dinero(i.getTarifaCobrada()), i.getFecha() });
+                    EstiloAdministrador.dinero(i.getTarifaCobrada()), i.getFecha() });
         }
         List<EncuentroTorneo> encuentros = torneo.getEncuentros();
         for (int i = 0; i < encuentros.size(); i++) {
@@ -235,7 +235,7 @@ public class PanelTorneos extends PanelBase {
             filtroEstado.setSelectedItem(TODOS);
             actualizar();
             seleccionar(nuevo);
-            Estilo.info(this, "Torneo creado. Cupos preferenciales: " + nuevo.cuposPreferenciales() + ".");
+            EstiloAdministrador.info(this, "Torneo creado. Cupos preferenciales: " + nuevo.cuposPreferenciales() + ".");
         });
     }
 
@@ -246,9 +246,9 @@ public class PanelTorneos extends PanelBase {
     private void iniciarTorneo() {
         ejecutar(() -> {
             Torneo torneo = exigirSeleccion();
-            if (Estilo.confirmar(this, "Iniciar el torneo " + torneo.getNombre() + "?")) {
+            if (EstiloAdministrador.confirmar(this, "Iniciar el torneo " + torneo.getNombre() + "?")) {
                 club.iniciarTorneo(codigoAdministrador(), torneo);
-                Estilo.info(this, "Torneo iniciado con " + torneo.getEncuentros().size() + " encuentros.");
+                EstiloAdministrador.info(this, "Torneo iniciado con " + torneo.getEncuentros().size() + " encuentros.");
             }
         });
     }
@@ -284,12 +284,12 @@ public class PanelTorneos extends PanelBase {
     private void finalizarTorneo() {
         ejecutar(() -> {
             Torneo torneo = exigirSeleccion();
-            if (Estilo.confirmar(this, "Finalizar el torneo " + torneo.getNombre() + " y entregar los premios?")) {
+            if (EstiloAdministrador.confirmar(this, "Finalizar el torneo " + torneo.getNombre() + " y entregar los premios?")) {
                 club.finalizarTorneo(codigoAdministrador(), torneo);
                 String premio = torneo.getTipo() == TipoTorneo.COMPETITIVO
                         ? "Se repartieron los premios en efectivo."
                         : "El ganador recibio un bono de descuento.";
-                Estilo.info(this, "Torneo finalizado. " + premio);
+                EstiloAdministrador.info(this, "Torneo finalizado. " + premio);
             }
         });
     }

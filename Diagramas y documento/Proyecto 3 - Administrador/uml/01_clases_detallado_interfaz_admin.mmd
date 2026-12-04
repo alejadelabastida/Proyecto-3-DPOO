@@ -49,7 +49,7 @@ class VentanaAdministrador {
   -salir() void
 }
 
-class DialogoLogin {
+class DialogoLoginAdministrador {
   +INTENTOS_PERMITIDOS : int
   -club : Club
   -campoUsuario : JTextField
@@ -57,7 +57,7 @@ class DialogoLogin {
   -mensaje : JLabel
   -intentosFallidos : int
   -administrador : Administrador
-  +DialogoLogin(club)
+  +DialogoLoginAdministrador(club)
   +pedir(club)$ Administrador
   +getAdministrador() Administrador
   +getIntentosFallidos() int
@@ -83,7 +83,7 @@ class PanelInicio {
   -agregarTarjeta(nombre, valor, seccion) void
 }
 
-class PanelTorneos {
+class PanelTorneosAdministrador {
   -filtroEstado : JComboBox
   -modeloTorneos : DefaultTableModel
   -tablaTorneos : JTable
@@ -259,7 +259,7 @@ class CampoHora {
   +getHora() LocalTime
 }
 
-class Estilo {
+class EstiloAdministrador {
   <<utility>>
   +AZUL, COLOR_TIENDA, COLOR_CAFETERIA, COLOR_MENSUALIDADES : Color
   +dinero(valor)$ String
@@ -314,11 +314,11 @@ class VentaCafeteria {
 }
 
 JFrame <|-- VentanaAdministrador
-JDialog <|-- DialogoLogin
+JDialog <|-- DialogoLoginAdministrador
 JPanel <|-- PanelBase
 Actualizable <|.. PanelBase
 PanelBase <|-- PanelInicio
-PanelBase <|-- PanelTorneos
+PanelBase <|-- PanelTorneosAdministrador
 PanelBase <|-- PanelEquipos
 PanelBase <|-- PanelInstalaciones
 PanelBase <|-- PanelInventario
@@ -331,13 +331,13 @@ JSpinner <|-- CampoFecha
 JSpinner <|-- CampoHora
 PanelReportes *-- TipoReporte : clase interna
 VentanaAdministrador "1" *-- "9" PanelBase : secciones
-VentanaAdministrador ..> DialogoLogin : abre
+VentanaAdministrador ..> DialogoLoginAdministrador : abre
 VentanaAdministrador ..> DatosAdministrador : usa
 PanelIngresos "1" *-- "1" GraficaBarras
 GraficaBarras "1" o-- "*" SerieGrafica
 PanelIngresos ..> IngresoDiario
 PanelIngresos ..> RubroIngreso
-PanelTorneos ..> Formulario
+PanelTorneosAdministrador ..> Formulario
 PanelEquipos ..> Formulario
 PanelInventario ..> Formulario
 PanelTurnos ..> Formulario
@@ -346,7 +346,7 @@ PanelReportes *-- CampoFecha
 PanelInstalaciones *-- CampoHora
 PanelBase --> Club
 VentanaAdministrador --> Club
-DialogoLogin --> Club
+DialogoLoginAdministrador --> Club
 Club ..> IngresoDiario : crea
 IngresoDiario --> RubroIngreso
 Venta <|-- VentaTienda

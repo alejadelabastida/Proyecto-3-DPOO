@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.awt.BorderLayout;
 import java.util.ArrayList;
@@ -43,30 +43,30 @@ public class PanelInventario extends PanelBase {
         sugerenciasVisibles = new ArrayList<>();
         filtroUbicacion = new JComboBox<>();
         filtroUbicacion.addActionListener(e -> mostrarInventario());
-        modeloInventario = Estilo.modeloTabla("Ubicacion", "Producto", "Tipo", "Precio", "Cantidad");
+        modeloInventario = EstiloAdministrador.modeloTabla("Ubicacion", "Producto", "Tipo", "Precio", "Cantidad");
         soloPendientes = new JCheckBox("Solo pendientes", true);
         soloPendientes.setOpaque(false);
         soloPendientes.addActionListener(e -> mostrarSugerencias());
-        modeloSugerencias = Estilo.modeloTabla("Producto sugerido", "Descripcion", "Empleado", "Estado");
-        tablaSugerencias = Estilo.tabla(modeloSugerencias);
+        modeloSugerencias = EstiloAdministrador.modeloTabla("Producto sugerido", "Descripcion", "Empleado", "Estado");
+        tablaSugerencias = EstiloAdministrador.tabla(modeloSugerencias);
 
         JPanel inventario = new JPanel(new BorderLayout(0, 6));
         inventario.setOpaque(false);
-        inventario.add(Estilo.barraBotones(Estilo.subtitulo("Inventario"), new JLabel("   Ubicacion:"), filtroUbicacion),
+        inventario.add(EstiloAdministrador.barraBotones(EstiloAdministrador.subtitulo("Inventario"), new JLabel("   Ubicacion:"), filtroUbicacion),
                 BorderLayout.NORTH);
-        inventario.add(Estilo.scroll(Estilo.tabla(modeloInventario)), BorderLayout.CENTER);
-        inventario.add(Estilo.barraBotones(
-                Estilo.botonPrincipal("Reabastecer tienda", e -> reabastecer()),
-                Estilo.boton("Mover entre ubicaciones", e -> mover())), BorderLayout.SOUTH);
+        inventario.add(EstiloAdministrador.scroll(EstiloAdministrador.tabla(modeloInventario)), BorderLayout.CENTER);
+        inventario.add(EstiloAdministrador.barraBotones(
+                EstiloAdministrador.botonPrincipal("Reabastecer tienda", e -> reabastecer()),
+                EstiloAdministrador.boton("Mover entre ubicaciones", e -> mover())), BorderLayout.SOUTH);
 
         JPanel sugerencias = new JPanel(new BorderLayout(0, 6));
         sugerencias.setOpaque(false);
-        sugerencias.add(Estilo.barraBotones(Estilo.subtitulo("Sugerencias de los empleados"), soloPendientes),
+        sugerencias.add(EstiloAdministrador.barraBotones(EstiloAdministrador.subtitulo("Sugerencias de los empleados"), soloPendientes),
                 BorderLayout.NORTH);
-        sugerencias.add(Estilo.scroll(tablaSugerencias), BorderLayout.CENTER);
-        sugerencias.add(Estilo.barraBotones(
-                Estilo.botonPrincipal("Aprobar", e -> evaluar(true)),
-                Estilo.boton("Rechazar", e -> evaluar(false))), BorderLayout.SOUTH);
+        sugerencias.add(EstiloAdministrador.scroll(tablaSugerencias), BorderLayout.CENTER);
+        sugerencias.add(EstiloAdministrador.barraBotones(
+                EstiloAdministrador.botonPrincipal("Aprobar", e -> evaluar(true)),
+                EstiloAdministrador.boton("Rechazar", e -> evaluar(false))), BorderLayout.SOUTH);
 
         JSplitPane division = new JSplitPane(JSplitPane.VERTICAL_SPLIT, inventario, sugerencias);
         division.setResizeWeight(0.55);
@@ -101,7 +101,7 @@ public class PanelInventario extends PanelBase {
             for (ExistenciaInventario e : u.getExistencias()) {
                 Producto p = e.getProducto();
                 modeloInventario.addRow(new Object[] { u.getNombre(), p.getNombre(), tipo(p),
-                        Estilo.dinero(p.getPrecio()), e.getCantidad() });
+                        EstiloAdministrador.dinero(p.getPrecio()), e.getCantidad() });
             }
         }
     }
@@ -142,7 +142,7 @@ public class PanelInventario extends PanelBase {
             }
             JComboBox<String> opciones = new JComboBox<>();
             for (ArticuloTienda a : articulos) {
-                opciones.addItem(a.getNombre() + " (" + Estilo.dinero(a.getPrecio()) + ")");
+                opciones.addItem(a.getNombre() + " (" + EstiloAdministrador.dinero(a.getPrecio()) + ")");
             }
             JSpinner cantidad = new JSpinner(new SpinnerNumberModel(10, 1, 1000, 1));
             new Formulario().agregar("Articulo", opciones).agregar("Cantidad a agregar", cantidad)

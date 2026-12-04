@@ -1,13 +1,13 @@
 classDiagram
 direction TB
 
-namespace interfaz_administrador {
+namespace presentacion {
   class VentanaAdministrador
-  class DialogoLogin
+  class DialogoLoginAdministrador
   class PanelBase
   class Actualizable
   class PanelInicio
-  class PanelTorneos
+  class PanelTorneosAdministrador
   class PanelEquipos
   class PanelInstalaciones
   class PanelInventario
@@ -18,10 +18,8 @@ namespace interfaz_administrador {
   class Formulario
   class CampoFecha
   class CampoHora
-  class Estilo
+  class EstiloAdministrador
   class DatosAdministrador
-}
-namespace interfaz_graficas {
   class GraficaBarras
   class SerieGrafica
 }
@@ -62,12 +60,12 @@ namespace modelo {
 }
 
 VentanaAdministrador *-- PanelBase
-VentanaAdministrador ..> DialogoLogin
+VentanaAdministrador ..> DialogoLoginAdministrador
 VentanaAdministrador ..> Persistencia
 VentanaAdministrador ..> DatosAdministrador
 Actualizable <|.. PanelBase
 PanelBase <|-- PanelInicio
-PanelBase <|-- PanelTorneos
+PanelBase <|-- PanelTorneosAdministrador
 PanelBase <|-- PanelEquipos
 PanelBase <|-- PanelInstalaciones
 PanelBase <|-- PanelInventario
@@ -78,12 +76,12 @@ PanelBase <|-- PanelIngresos
 PanelIngresos *-- GraficaBarras
 GraficaBarras o-- SerieGrafica
 PanelBase ..> Formulario
-PanelBase ..> Estilo
+PanelBase ..> EstiloAdministrador
 PanelReportes *-- CampoFecha
 PanelInstalaciones *-- CampoHora
 PanelBase --> Club
 PanelBase --> Administrador
-DialogoLogin --> Club
+DialogoLoginAdministrador --> Club
 Persistencia ..> Club
 
 Usuario <|-- Administrador

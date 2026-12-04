@@ -1,4 +1,4 @@
-package interfaz.administrador;
+package presentacion;
 
 import java.awt.BorderLayout;
 import java.time.LocalDate;
@@ -32,7 +32,7 @@ public class PanelInstalaciones extends PanelBase {
     public PanelInstalaciones(Club club, Administrador administrador) {
         super(club, administrador, "Instalaciones",
                 "Consulte las instalaciones del club y revise si estan libres en una fecha y hora.");
-        modelo = Estilo.modeloTabla("Codigo", "Instalacion", "Disciplina", "Tipo", "Modalidades", "Reservas",
+        modelo = EstiloAdministrador.modeloTabla("Codigo", "Instalacion", "Disciplina", "Tipo", "Modalidades", "Reservas",
                 "Sesiones", "Disponibilidad");
         filtroDisciplina = new JComboBox<>();
         filtroDisciplina.addItem(TODAS);
@@ -50,12 +50,12 @@ public class PanelInstalaciones extends PanelBase {
         hora.addChangeListener(e -> actualizar());
         duracion.addChangeListener(e -> actualizar());
 
-        JPanel filtros = Estilo.barraBotones(new JLabel("Disciplina:"), filtroDisciplina, revisarDisponibilidad,
+        JPanel filtros = EstiloAdministrador.barraBotones(new JLabel("Disciplina:"), filtroDisciplina, revisarDisponibilidad,
                 new JLabel("Fecha:"), fecha, new JLabel("Hora:"), hora, new JLabel("Minutos:"), duracion);
         JPanel cuerpo = new JPanel(new BorderLayout(0, 6));
         cuerpo.setOpaque(false);
         cuerpo.add(filtros, BorderLayout.NORTH);
-        cuerpo.add(Estilo.scroll(Estilo.tabla(modelo)), BorderLayout.CENTER);
+        cuerpo.add(EstiloAdministrador.scroll(EstiloAdministrador.tabla(modelo)), BorderLayout.CENTER);
         add(cuerpo, BorderLayout.CENTER);
         actualizar();
     }
