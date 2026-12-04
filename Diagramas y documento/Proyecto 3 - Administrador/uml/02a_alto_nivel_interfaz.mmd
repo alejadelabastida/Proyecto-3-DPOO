@@ -1,0 +1,35 @@
+classDiagram
+direction LR
+VentanaAdministrador *-- PanelBase
+VentanaAdministrador ..> DialogoLoginAdministrador
+VentanaAdministrador ..> Persistencia
+VentanaAdministrador ..> DatosAdministrador
+Actualizable <|.. PanelBase
+PanelBase <|-- PanelInicio
+PanelBase <|-- PanelTorneosAdministrador
+PanelBase <|-- PanelEquipos
+PanelBase <|-- PanelInstalaciones
+PanelBase <|-- PanelInventario
+PanelBase <|-- PanelTurnos
+PanelBase <|-- PanelCompetencias
+PanelBase <|-- PanelReportes
+PanelBase <|-- PanelIngresos
+PanelIngresos *-- GraficaBarras
+GraficaBarras o-- SerieGrafica
+PanelBase ..> Formulario
+PanelBase ..> EstiloAdministrador
+PanelReportes *-- CampoFecha
+PanelInstalaciones *-- CampoHora
+PanelBase --> Club
+PanelBase --> Administrador
+DialogoLoginAdministrador --> Club
+VentanaAdministrador --> Club
+class Club{
+  <<modelo>>
+}
+class Administrador{
+  <<modelo>>
+}
+class Persistencia{
+  <<persistencia>>
+}

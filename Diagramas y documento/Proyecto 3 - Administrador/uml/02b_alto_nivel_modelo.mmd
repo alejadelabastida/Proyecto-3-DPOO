@@ -1,0 +1,35 @@
+classDiagram
+direction LR
+Usuario <|-- Administrador
+Usuario <|-- Empleado
+Usuario <|-- Socio
+Empleado <|-- Entrenador
+Empleado <|-- Fisioterapeuta
+Socio <|-- Jugador
+Club o-- Usuario
+Club o-- Equipo
+Club o-- Torneo
+Club o-- Competencia
+Club o-- Instalacion
+Club o-- UbicacionInventario
+Club o-- Producto
+Club o-- Venta
+Club o-- SolicitudCambioTurno
+Club ..> IngresoDiario
+Equipo o-- Jugador
+Equipo --> Entrenador
+Torneo *-- InscripcionTorneo
+Torneo *-- EncuentroTorneo
+Competencia <|-- TorneoDeLosCerros
+Competencia <|-- ASCUN
+Competencia *-- InscripcionEquipo
+UbicacionInventario *-- ExistenciaInventario
+ExistenciaInventario --> Producto
+Producto <|-- ArticuloTienda
+Empleado *-- SugerenciaProducto
+Empleado *-- Turno
+SolicitudCambioTurno --> Turno
+Venta <|-- VentaTienda
+Venta <|-- VentaCafeteria
+Socio *-- Mensualidad
+IngresoDiario --> RubroIngreso
