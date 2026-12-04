@@ -26,7 +26,6 @@ public class VentaTienda extends Venta {
 
     @Override
     public double getImpuestos() { return iva; }
-
     public double getIva() { return iva; }
     public double getDescuento() { return descuento; }
     public String getCodigoDescuentoUsado() { return codigoDescuentoUsado; }

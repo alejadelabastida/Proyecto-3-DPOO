@@ -198,6 +198,11 @@ public class Torneo implements Serializable {
         if (estado != EstadoTorneo.EN_CURSO) {
             throw new ReglaNegocioException("Solo se puede finalizar un torneo en curso");
         }
+        for (EncuentroTorneo encuentro: encuentros) {
+        	if (!encuentro.isJugado()) {
+        		throw new ReglaNegocioException("Hay encuentros sin resultado");
+        	}
+        }
         estado = EstadoTorneo.FINALIZADO;
     }
     private void generarEncuentros() {
@@ -278,7 +283,7 @@ public class Torneo implements Serializable {
             InscripcionTorneo participante = tabla.get(posicion - 1);
             double premio = premioPara(posicion);
             if (premio > 0) {
-                List<Usuario> personas = participante.getParticipantes();
+                List<Usuario> personas = participante.getPersonas();
                 if (personas.isEmpty()) {
                     continue;
                 }

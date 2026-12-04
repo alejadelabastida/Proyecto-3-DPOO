@@ -164,12 +164,13 @@ public class Club implements Serializable {
             }
             socio.setJugadorDeportivo(jugador);
         } else {
-            if (!jugador.getPosicion().equals(posicion) || jugador.getNumeroCamiseta() != numeroCamiseta) {
-                throw new ReglaNegocioException("La posicion o camiseta no coincide con el registro deportivo");
-            }
+            String posicionAnterior = jugador.getPosicion();
+            int camisetaAnterior = jugador.getNumeroCamiseta();
+            jugador.cambiarDatos(posicion, numeroCamiseta);
             try {
                 equipo.inscribirJugador(jugador);
             } catch (IllegalArgumentException e) {
+                jugador.cambiarDatos(posicionAnterior, camisetaAnterior);
                 throw new ReglaNegocioException(e.getMessage());
             }
         }
@@ -177,8 +178,6 @@ public class Club implements Serializable {
         guardar();
         return jugador;
     }
-
-    
 
 public PartidoInterno programarPartidoInterno(
         int codigoEntrenador, Equipo local,
@@ -2420,7 +2419,7 @@ public VentaCafeteria comprarCafeteria(
             List<InscripcionTorneo> posiciones = torneo.getPosiciones();
             if (!posiciones.isEmpty()) {
                 InscripcionTorneo ganador = posiciones.get(0);
-                for (Usuario u : ganador.getParticipantes()) {
+                for (Usuario u : ganador.getPersonas()) {
                     if (u instanceof Socio) {
                         getBonos().add(new Bono((Socio) u, torneo, 15));
                     }

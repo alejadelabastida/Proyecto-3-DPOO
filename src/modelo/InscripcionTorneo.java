@@ -55,9 +55,16 @@ public class InscripcionTorneo implements Serializable {
     public boolean incluye(Usuario usuario) {
         return participantes.contains(usuario);
     }
+    
+    public List<Usuario> getPersonas() {
+        if (equipo != null) {
+            return new ArrayList<Usuario>(equipo.getJugadores());
+        }
+        return new ArrayList<>(participantes);
+    }
 
     public boolean recibePremioEfectivo(Usuario usuario) {
-        return torneo.getTipo() == TipoTorneo.COMPETITIVO && participantes.contains(usuario)
+        return torneo.getTipo() == TipoTorneo.COMPETITIVO && getPersonas().contains(usuario)
                 && !(usuario instanceof Empleado);
     }
 

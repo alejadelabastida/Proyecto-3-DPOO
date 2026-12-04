@@ -6,8 +6,8 @@ import java.util.List;
 
 public class Jugador extends Socio {
 	private static final long serialVersionUID = 1L;
-    private final String posicion;
-    private final int numeroCamiseta;
+    private String posicion;
+    private int numeroCamiseta;
     private final List<Equipo> equipos = new ArrayList<>();
     private final List<Sancion> sanciones = new ArrayList<>();
     public Jugador(int codigo, String nombre, String apellido, String login, String password,
@@ -16,7 +16,11 @@ public class Jugador extends Socio {
         this.posicion = posicion;
         this.numeroCamiseta = numeroCamiseta;
     }
-
+    
+    public void cambiarDatos(String posicion, int numeroCamiseta) {
+        this.posicion = posicion;
+        this.numeroCamiseta = numeroCamiseta;
+    }
     public String getPosicion() {
         return posicion;
     }
