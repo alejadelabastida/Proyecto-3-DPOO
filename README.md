@@ -30,7 +30,6 @@ Documento de diseño, bocetos, diagramas UML (fuentes `.mmd`) y capturas: `Diagr
    - **Reportes e historiales**: ventas por rubro (tienda, cafetería y mensualidades), asistencia, resultados, evolución del ranking e historial de reservas, partidos y sesiones, siempre entre dos fechas.
    - **Competencias oficiales**: registrar una competencia (liga o ASCUN), inscribir un equipo con su nómina y ver la tabla de posiciones.
 4. Los datos se cargan y se guardan solos en `datos/club.dat`. La primera vez se crean datos de ejemplo (torneos, inventario, instalaciones y turnos).
-5. Para probar un torneo completo: inscriba al menos dos socios desde `ConsolaParticipante` (deben estar en la disciplina y el nivel del torneo), vuelva a esta consola, inicie el torneo, registre los resultados y finalícelo.
 
 ### Pruebas JUnit del administrador
 
@@ -52,13 +51,7 @@ Clic derecho sobre cada archivo > **Run As > JUnit Test**. Ninguna escribe archi
 - También puede crear un usuario nuevo con **Registrarme como estudiante** o **Registrarme como persona externa**.
 - El administrador y los empleados no entran por esta ventana.
 
-**Consola de empleados**
-- Entrenadores: `carlos` (responsable del equipo Halcones Sub-15) y `laura`.
-- Fisioterapeuta: `mateo`.
-
-También se pueden registrar nuevos estudiantes y personas externas desde el menú inicial de la consola de participantes. El usuario no se puede repetir y la clave debe tener mínimo 4 caracteres.
-
-Si alguien entra a una consola que no es de su rol, el programa se lo avisa. El login da 3 intentos y no dice cuál dato falló.
+El usuario no se puede repetir y la clave debe tener mínimo 4 caracteres. El login da 3 intentos y no dice cuál dato falló.
 
 ### Qué hace cada pestaña
 - **Torneos:** ver torneos, inscribirse, inscribir pareja (por el usuario de la pareja), retirarse y ver clasificación y resultados.
