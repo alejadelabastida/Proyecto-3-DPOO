@@ -68,3 +68,23 @@ El usuario no se puede repetir y la clave debe tener mínimo 4 caracteres. El lo
 
 ### Pruebas JUnit
 Clic derecho sobre `src/pruebas/GraficasParticipanteTest.java` > **Run As > JUnit Test** (6 pruebas de los datos de las gráficas).
+
+Interfaz gráfica de empleados (Persona 3)
+Cómo ejecutar
+1. Abra src/presentacion/VentanaLoginEmpleado.java, clic derecho > Run As > Java Application.
+2. Inicie sesión con carlos o laura (entrenadores), o mateo (fisioterapeuta). Todos tienen clave 1234 en los datos de ejemplo.
+3. La interfaz utiliza los usuarios y la información del archivo datos/club.dat. Para ejecutarla, abra el proyecto desde la carpeta que contiene src y datos, o desde la raíz del repositorio.
+4. Para salir, utilice Cerrar sesión o cierre la ventana. Los cambios se guardan en el mismo archivo del club.
+Funcionalidades
+- Mis turnos: consultar los días y horarios asignados.
+- Solicitudes: consultar las solicitudes enviadas y pedir cambios de turno.
+- Sugerencias: enviar sugerencias de productos para la tienda o cafetería y consultar las anteriores.
+- Compras: comprar productos de tienda y cafetería, y consultar el código de descuento del empleado.
+- Torneos: consultar torneos, participantes, inscripciones e historial; inscribirse y retirarse. Los entrenadores también pueden gestionar la inscripción de equipos.
+- Gestión deportiva (solo entrenadores): organizar entrenamientos, registrar asistencia y evaluación, programar partidos internos, definir alineaciones, registrar resultados internos, estadísticas y tarjetas, resultados de competencias y prácticas, y consultar las sesiones del entrenador.
+El fisioterapeuta tiene acceso a las cinco primeras secciones, pero no a Gestión deportiva. Los usuarios que no sean empleados no pueden ingresar a esta interfaz.
+Prueba rápida
+1. Entre con carlos / 1234 y compruebe que aparezcan las seis secciones del menú.
+2. Abra Mis turnos y luego Gestión deportiva para revisar sus nueve opciones.
+3. Cierre sesión y entre con mateo / 1234; compruebe que no aparezca Gestión deportiva.
+4. En Sugerencias, envíe una sugerencia y consulte Ver mis sugerencias para comprobar que quedó registrada.
